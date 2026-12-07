@@ -113,3 +113,20 @@ def reject_request(db_file, number):
     sql = "UPDATE change_requests SET status = 'rejected' WHERE number = ?"
     change(db_file, sql, (number,))
     return f"Request {number} rejected."
+
+
+def launches_by_status(db_file):
+    """Return how many launches have each status."""
+    sql = "SELECT status, COUNT(*) AS launches FROM launches GROUP BY status ORDER BY status"
+    return query_all(db_file, sql)
+
+
+def update_payload_mass(db_file, name, mass_kg):
+    """Set the mass_kg of one payload."""
+    change(db_file, "UPDATE payloads SET mass_kg = ? WHERE name = ?", (mass_kg, name))
+
+
+def payload_names(db_file):
+    """Return the name of every payload."""
+    rows = query_all(db_file, "SELECT name FROM payloads ORDER BY name")
+    return [row["name"] for row in rows]

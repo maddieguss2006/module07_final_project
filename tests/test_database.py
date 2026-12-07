@@ -53,3 +53,25 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.reject_request(db_file, 1) == "Request 1 rejected."
     assert database.find_mission(db_file, "SX-101")["launch_site"] == "LC-39A"
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
+
+
+def test_launches_by_status(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.launches_by_status(db_file)
+    assert len(report) > 0
+    assert all("status" in row and "launches" in row for row in report)
+
+
+def test_update_payload_mass(tmp_path):
+    db_file = make_db(tmp_path)
+    first_payload = database.payload_names(db_file)[0]
+    database.update_payload_mass(db_file, first_payload, 5500)
+    assert database.find_payload(db_file, first_payload)["mass_kg"] == 5500
+
+
+def test_update_payload_mass_leaves_others_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    names = database.payload_names(db_file)
+    other_before = database.find_payload(db_file, names[1])["mass_kg"]
+    database.update_payload_mass(db_file, names[0], 5500)
+    assert database.find_payload(db_file, names[1])["mass_kg"] == other_before
