@@ -1,6 +1,6 @@
 # SpaceX Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/eH0NvgxusY8/0.jpg)](https://www.youtube.com/watch?v=eH0NvgxusY8)
 
 ## What it does
 SpaceX mission support assistant for checking launch mission statuses (`launches`), inspecting payload manifest slots and mass (`payloads`), and filing launch-site change requests (`change_requests`) for staff approval. Billing, refund, wire, and export-control requests hand off to a human agent, while staff approve or reject queued requests on the Staff tab.
