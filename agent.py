@@ -49,7 +49,9 @@ class SupportChatbot:
                 tool_name = decision["tool"]
                 arguments = decision.get("arguments", {})
                 result = self.tools.run(tool_name, arguments, self.history)
-                self.history.append({"role": "tool", "content": result})
+                self.history.append(
+                    {"role": "tool", "tool_name": tool_name, "content": result}
+                )
                 continue
             return decision.get(
                 "text",

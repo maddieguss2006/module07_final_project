@@ -126,7 +126,12 @@ def update_payload_mass(db_file, name, mass_kg):
     change(db_file, "UPDATE payloads SET mass_kg = ? WHERE name = ?", (mass_kg, name))
 
 
-def payload_names(db_file):
-    """Return the name of every payload."""
-    rows = query_all(db_file, "SELECT name FROM payloads ORDER BY name")
-    return [row["name"] for row in rows]
+def reset_database(db_file):
+    """Drop SpaceX tables, then recreate and seed them from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS payloads")
+    conn.execute("DROP TABLE IF EXISTS launches")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
